@@ -1,0 +1,19 @@
+{
+    "name": "renderly-monorepo",
+    "private": true,
+    "scripts": {
+        "prepare": "husky",
+        "lint:client": "pnpm --filter ./client lint",
+        "lint:server": "pnpm --filter ./server lint",
+        "format:server": "pnpm --filter ./server format"
+    },
+    "devDependencies": {
+        "husky": "^9.1.7",
+        "lint-staged": "^16.3.0"
+    },
+    "lint-staged": {
+        "client/**/*.{js,jsx,ts,tsx}": "pnpm --filter client lint",
+        "server/**/*.{js,jsx,ts,tsx}": "pnpm --filter server lint",
+        "server/**/*.{js,jsx,ts,tsx,json,md}": "pnpm --filter server format"
+    }
+}
