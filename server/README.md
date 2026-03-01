@@ -162,60 +162,29 @@ const task = await findById(id);
 - Use kebab-case: `tasks-service.ts`, `tasks-repository.ts`
 - Suffix indicates layer: `-repository`, `-service`, `-controller`, `-routes`, `-schema`
 
+---
+
 ## Getting Started
 
-### Prerequisites
+This package is part of a **pnpm monorepo**. Refer to the [Root README](../README.md) for global installation and setup instructions.
 
-- Node.js 18+
-- PostgreSQL database (or Supabase account)
-- pnpm (recommended) or npm
-
-### Installation
-
-1. **Install dependencies**:
-
+### Database Setup
+Create your `.env` file (see `.env.example`) then:
 ```bash
-pnpm install
+pnpm db:migrate   # Run database migrations
+pnpm db:studio    # Open Drizzle GUI
 ```
 
-2. **Setup environment variables**:
+### Useful Commands (Run from root)
+- `pnpm dev:server`: Start development server
+- `pnpm format:server`: Format server files
+- `pnpm lint:server`: Lint server files
 
-Create `.env` file (see `.env.example`):
-
-```env
-# Supabase Transaction Pooler (runtime queries)
-DATABASE_URL="postgresql://postgres.[ref]:[pass]@aws-0-[region].pooler.supabase.com:6543/postgres?pgbouncer=true"
-
-# Supabase Direct Connection (migrations)
-DIRECT_URL="postgresql://postgres.[ref]:[pass]@aws-0-[region].pooler.supabase.com:5432/postgres"
-
-NODE_ENV="development"
-```
-
-3. **Run database migrations**:
-
-```bash
-pnpm db:migrate
-```
-
-4. **Generate Drizzle Migrations**:
-
-```bash
-pnpm db:generate
-```
-
-### Development
-
-```bash
-# Start development server
-pnpm dev
-
-# Run tests
-pnpm test
-
-# Open Drizzle Studio
-pnpm db:studio
-```
+### Local Package Scripts (Run from /server)
+- `pnpm dev`: Start local development
+- `pnpm build`: Create production build
+- `pnpm test`: Run integration tests
+- `pnpm lint`: Run ESLint on the whole directory
 
 Server runs at `http://localhost:3000`
 
@@ -406,18 +375,7 @@ pnpm test           # Run all tests
 | `DIRECT_URL`   | Direct connection for migrations | `postgresql://...@host:5432/db`                |
 | `NODE_ENV`     | Environment mode                 | `development` or `production`                  |
 
-## Scripts
-
-| Command            | Description                                        |
-| ------------------ | -------------------------------------------------- |
-| `pnpm dev`         | Start development server with hot reload           |
-| `pnpm build`       | Build for production                               |
-| `pnpm start`       | Start production server                            |
-| `pnpm test`        | Run tests                                          |
-| `pnpm db:generate` | Generate Drizzle migrations                        |
-| `pnpm db:migrate`  | Run database migrations                            |
-| `pnpm db:studio`   | Open Drizzle Studio                                |
-| `pnpm db:push`     | Push schema changes directly parameters (dev only) |
+---
 
 ## Best Practices
 

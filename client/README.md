@@ -65,39 +65,18 @@ client/
 
 ## Getting Started
 
-### 1. Prerequisites
+This package is part of a **pnpm monorepo**. Refer to the [Root README](../README.md) for global installation and setup instructions.
 
-Ensure you have [pnpm](https://pnpm.io/) installed:
+### Useful Commands (Run from root)
+- `pnpm dev:client`: Start development server
+- `pnpm format:client`: Format client files
+- `pnpm lint:client`: Lint client files
 
-```bash
-npm install -g pnpm
-```
-
-### 2. Install Dependencies
-
-```bash
-pnpm install
-```
-
-### 3. Development
-
-```bash
-pnpm dev
-```
-
-### 4. Build & Preview
-
-```bash
-pnpm build
-pnpm preview
-```
-
-### 5. Testing & Quality
-
-```bash
-pnpm test    # Run Vitest
-pnpm lint    # Run ESLint
-```
+### Local Package Scripts (Run from /client)
+- `pnpm dev`: Start local development
+- `pnpm build`: Create production build
+- `pnpm test`: Run Vitest suites
+- `pnpm lint`: Run ESLint on the whole directory
 
 ---
 
