@@ -1,5 +1,5 @@
-import { Link } from "react-router"
-import { ThemeToggle } from "../components/theme-toggle"
+import { Link } from 'react-router';
+import { ThemeToggle } from '../components/theme-toggle';
 
 function App() {
   return (
@@ -65,7 +65,10 @@ function App() {
       </main>
 
       <footer className="absolute bottom-6 text-center text-sm text-muted-foreground">
-        <p>Created by <span className="font-semibold text-foreground">Joe Kier Hagos</span> &copy; {new Date().getFullYear()}</p>
+        <p>
+          Created by <span className="font-semibold text-foreground">Joe Kier Hagos</span> &copy;{' '}
+          {new Date().getFullYear()}
+        </p>
       </footer>
     </div>
   );
@@ -74,7 +77,9 @@ function App() {
 function FeatureCard({ title, description }: { title: string; description: string }) {
   return (
     <div className="group rounded-lg border border-border bg-card p-6 shadow-sm transition-all hover:shadow-md hover:border-primary/20">
-      <h3 className="font-semibold text-lg mb-2 group-hover:text-primary transition-colors">{title}</h3>
+      <h3 className="font-semibold text-lg mb-2 group-hover:text-primary transition-colors">
+        {title}
+      </h3>
       <p className="text-muted-foreground text-sm">{description}</p>
     </div>
   );

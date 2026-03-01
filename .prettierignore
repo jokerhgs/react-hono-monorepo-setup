@@ -1,0 +1,28 @@
+# Build artifacts
+dist/
+dist-ssr/
+build/
+coverage/
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Lock files
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+
+# Documentation
+README.md
+CHANGELOG.md
+
+# Config files
+package.json
+tsconfig.json
+tsconfig.node.json
+tsconfig.app.json
+lint-staged.config.js
+.prettierrc
+.prettierignore
+.gitignore

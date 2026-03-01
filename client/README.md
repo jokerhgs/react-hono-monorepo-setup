@@ -21,15 +21,17 @@ A premium, lightweight, and fast boilerplate for modern web development. Now fea
 This boilerplate uses a custom dynamic routing engine that mimics the Next.js App Router. No more manual route definitions!
 
 ### How it works:
+
 Place your components in `src/app/` following the `folder/page.tsx` convention:
 
-| File Path | Route |
-|-----------|-------|
-| `src/app/page.tsx` | `/` |
-| `src/app/documentation/page.tsx` | `/documentation` |
+| File Path                               | Route                  |
+| --------------------------------------- | ---------------------- |
+| `src/app/page.tsx`                      | `/`                    |
+| `src/app/documentation/page.tsx`        | `/documentation`       |
 | `src/app/documentation/[slug]/page.tsx` | `/documentation/:slug` |
 
 **Features:**
+
 - **Automatic Code Splitting**: Every page is lazily loaded by default.
 - **Dynamic Routes**: Use `[param]` syntax for dynamic path segments.
 - **Nested Routing**: Create deep hierarchies naturally through folders.
@@ -64,28 +66,34 @@ client/
 ## Getting Started
 
 ### 1. Prerequisites
+
 Ensure you have [pnpm](https://pnpm.io/) installed:
+
 ```bash
 npm install -g pnpm
 ```
 
 ### 2. Install Dependencies
+
 ```bash
 pnpm install
 ```
 
 ### 3. Development
+
 ```bash
 pnpm dev
 ```
 
 ### 4. Build & Preview
+
 ```bash
 pnpm build
 pnpm preview
 ```
 
 ### 5. Testing & Quality
+
 ```bash
 pnpm test    # Run Vitest
 pnpm lint    # Run ESLint
@@ -94,4 +102,5 @@ pnpm lint    # Run ESLint
 ---
 
 ## License
+
 Created by [Joe Kier Hagos](https://github.com/jokerhgs) &copy; 2026.

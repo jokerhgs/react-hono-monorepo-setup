@@ -36,6 +36,7 @@ drizzle.config.ts                # Drizzle kit configuration
 ## Architecture Layers
 
 ### 1. Repository Layer
+
 **File**: `{module}-repository.ts`
 
 - Direct database operations using Drizzle ORM
@@ -44,16 +45,21 @@ drizzle.config.ts                # Drizzle kit configuration
 - Returns Drizzle schema types
 
 **Naming Convention**: Use descriptive verbs
+
 ```typescript
 // Good
-export async function findAll(): Promise<Task[]>
-export async function findById(id: string): Promise<Task | null>
-export async function create(data: Pick<NewTask, 'title' | 'completed'>): Promise<Task>
-export async function update(id: string, data: Partial<Pick<NewTask, 'title' | 'completed'>>): Promise<Task | null>
-export async function deleteById(id: string): Promise<boolean>
+export async function findAll(): Promise<Task[]>;
+export async function findById(id: string): Promise<Task | null>;
+export async function create(data: Pick<NewTask, 'title' | 'completed'>): Promise<Task>;
+export async function update(
+  id: string,
+  data: Partial<Pick<NewTask, 'title' | 'completed'>>,
+): Promise<Task | null>;
+export async function deleteById(id: string): Promise<boolean>;
 ```
 
 ### 2. Service Layer
+
 **File**: `{module}-service.ts`
 
 - Business logic and orchestration
@@ -62,17 +68,19 @@ export async function deleteById(id: string): Promise<boolean>
 - Implements business rules
 
 **Naming Convention**: Use domain-specific action names
+
 ```typescript
 // Good
-export async function getAllTasks(): Promise<Task[]>
-export async function getTaskById(id: string): Promise<Task | null>
-export async function createTask(data: CreateTaskDTO): Promise<Task>
-export async function updateTask(id: string, data: UpdateTaskDTO): Promise<Task | null>
-export async function deleteTask(id: string): Promise<boolean>
-export async function getTaskStats(): Promise<TaskStats>
+export async function getAllTasks(): Promise<Task[]>;
+export async function getTaskById(id: string): Promise<Task | null>;
+export async function createTask(data: CreateTaskDTO): Promise<Task>;
+export async function updateTask(id: string, data: UpdateTaskDTO): Promise<Task | null>;
+export async function deleteTask(id: string): Promise<boolean>;
+export async function getTaskStats(): Promise<TaskStats>;
 ```
 
 ### 3. Controller Layer
+
 **File**: `{module}-controller.ts`
 
 - HTTP request/response handling
@@ -81,16 +89,18 @@ export async function getTaskStats(): Promise<TaskStats>
 - Returns appropriate HTTP responses
 
 **Naming Convention**: Match HTTP method + resource
+
 ```typescript
 // Good
-export async function getTasks(c: Context)      // GET /tasks
-export async function getTask(c: Context)       // GET /tasks/:id
-export async function createTask(c: Context)    // POST /tasks
-export async function updateTask(c: Context)    // PATCH /tasks/:id
-export async function deleteTask(c: Context)    // DELETE /tasks/:id
+export async function getTasks(c: Context); // GET /tasks
+export async function getTask(c: Context); // GET /tasks/:id
+export async function createTask(c: Context); // POST /tasks
+export async function updateTask(c: Context); // PATCH /tasks/:id
+export async function deleteTask(c: Context); // DELETE /tasks/:id
 ```
 
 ### 4. Routes Layer
+
 **File**: `{module}-routes.ts`
 
 - Route definitions
@@ -98,6 +108,7 @@ export async function deleteTask(c: Context)    // DELETE /tasks/:id
 - Imports controller functions
 
 **Pattern**:
+
 ```typescript
 import * as TaskController from './tasks-controller.js';
 
@@ -110,13 +121,15 @@ tasksRouter.post('/', TaskController.createTask);
 ### Isolated Functions (No Classes)
 
 **Don't use classes**:
+
 ```typescript
 export class TasksService {
-  findAll() { }
+  findAll() {}
 }
 ```
 
 **Use isolated functions**:
+
 ```typescript
 export async function findAll(): Promise<Task[]> {
   return db.select().from(tasks);
@@ -126,6 +139,7 @@ export async function findAll(): Promise<Task[]> {
 ### Named Imports
 
 **Use named imports for clarity**:
+
 ```typescript
 import { getAllTasks, createTask } from './tasks-service.js';
 import { findAll, findById } from './tasks-repository.js';
@@ -137,11 +151,11 @@ const task = await findById(id);
 
 ### Function Naming
 
-| Layer | Pattern | Example |
-|-------|---------|---------|
-| **Repository** | `verb` + optional `By{Criteria}` | `findAll`, `findById`, `create`, `deleteById` |
-| **Service** | `get/create/update/delete` + `{Resource}` | `getAllTasks`, `getTaskById`, `createTask` |
-| **Controller** | `get/create/update/delete` + `{Resource}` | `getTasks`, `getTask`, `createTask` |
+| Layer          | Pattern                                   | Example                                       |
+| -------------- | ----------------------------------------- | --------------------------------------------- |
+| **Repository** | `verb` + optional `By{Criteria}`          | `findAll`, `findById`, `create`, `deleteById` |
+| **Service**    | `get/create/update/delete` + `{Resource}` | `getAllTasks`, `getTaskById`, `createTask`    |
+| **Controller** | `get/create/update/delete` + `{Resource}` | `getTasks`, `getTask`, `createTask`           |
 
 ### File Naming
 
@@ -159,6 +173,7 @@ const task = await findById(id);
 ### Installation
 
 1. **Install dependencies**:
+
 ```bash
 pnpm install
 ```
@@ -166,6 +181,7 @@ pnpm install
 2. **Setup environment variables**:
 
 Create `.env` file (see `.env.example`):
+
 ```env
 # Supabase Transaction Pooler (runtime queries)
 DATABASE_URL="postgresql://postgres.[ref]:[pass]@aws-0-[region].pooler.supabase.com:6543/postgres?pgbouncer=true"
@@ -177,11 +193,13 @@ NODE_ENV="development"
 ```
 
 3. **Run database migrations**:
+
 ```bash
 pnpm db:migrate
 ```
 
 4. **Generate Drizzle Migrations**:
+
 ```bash
 pnpm db:generate
 ```
@@ -215,16 +233,17 @@ pnpm start
 
 ### Tasks API (Example)
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/tasks` | Get all tasks |
-| GET | `/tasks/stats` | Get task statistics |
-| GET | `/tasks/:id` | Get task by ID |
-| POST | `/tasks` | Create new task |
-| PATCH | `/tasks/:id` | Update task |
-| DELETE | `/tasks/:id` | Delete task |
+| Method | Endpoint       | Description         |
+| ------ | -------------- | ------------------- |
+| GET    | `/tasks`       | Get all tasks       |
+| GET    | `/tasks/stats` | Get task statistics |
+| GET    | `/tasks/:id`   | Get task by ID      |
+| POST   | `/tasks`       | Create new task     |
+| PATCH  | `/tasks/:id`   | Update task         |
+| DELETE | `/tasks/:id`   | Delete task         |
 
 **Example Request**:
+
 ```bash
 # Create task
 curl -X POST http://localhost:3000/tasks \
@@ -238,6 +257,7 @@ curl http://localhost:3000/tasks/stats
 ## Adding New Modules
 
 1. **Create module directory**:
+
 ```bash
 mkdir src/modules/users
 ```
@@ -312,12 +332,14 @@ export default usersRouter;
 ```
 
 3. **Register routes in `src/index.ts`**:
+
 ```typescript
 import usersRouter from './modules/users/users-routes.js';
 app.route('/users', usersRouter);
 ```
 
 4. **Update Drizzle schema** and run migration:
+
 ```bash
 pnpm db:generate
 pnpm db:migrate
@@ -360,6 +382,7 @@ describe('Tasks API', () => {
 ```
 
 Run tests:
+
 ```bash
 pnpm test           # Run all tests
 ```
@@ -377,24 +400,24 @@ pnpm test           # Run all tests
 
 ## Environment Variables
 
-| Variable | Description | Example |
-|----------|-------------|---------|
-| `DATABASE_URL` | Pooled connection for runtime | `postgresql://...@host:6543/db?pgbouncer=true` |
-| `DIRECT_URL` | Direct connection for migrations | `postgresql://...@host:5432/db` |
-| `NODE_ENV` | Environment mode | `development` or `production` |
+| Variable       | Description                      | Example                                        |
+| -------------- | -------------------------------- | ---------------------------------------------- |
+| `DATABASE_URL` | Pooled connection for runtime    | `postgresql://...@host:6543/db?pgbouncer=true` |
+| `DIRECT_URL`   | Direct connection for migrations | `postgresql://...@host:5432/db`                |
+| `NODE_ENV`     | Environment mode                 | `development` or `production`                  |
 
 ## Scripts
 
-| Command | Description |
-|---------|-------------|
-| `pnpm dev` | Start development server with hot reload |
-| `pnpm build` | Build for production |
-| `pnpm start` | Start production server |
-| `pnpm test` | Run tests |
-| `pnpm db:generate` | Generate Drizzle migrations |
-| `pnpm db:migrate` | Run database migrations |
-| `pnpm db:studio` | Open Drizzle Studio |
-| `pnpm db:push` | Push schema changes directly parameters (dev only) |
+| Command            | Description                                        |
+| ------------------ | -------------------------------------------------- |
+| `pnpm dev`         | Start development server with hot reload           |
+| `pnpm build`       | Build for production                               |
+| `pnpm start`       | Start production server                            |
+| `pnpm test`        | Run tests                                          |
+| `pnpm db:generate` | Generate Drizzle migrations                        |
+| `pnpm db:migrate`  | Run database migrations                            |
+| `pnpm db:studio`   | Open Drizzle Studio                                |
+| `pnpm db:push`     | Push schema changes directly parameters (dev only) |
 
 ## Best Practices
 

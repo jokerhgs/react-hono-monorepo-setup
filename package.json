@@ -5,15 +5,21 @@
         "prepare": "husky",
         "lint:client": "pnpm --filter ./client lint",
         "lint:server": "pnpm --filter ./server lint",
-        "format:server": "pnpm --filter ./server format"
+        "format": "prettier --write .",
+        "format:client": "prettier --write client",
+        "format:server": "prettier --write server",
+        "dev:server": "pnpm --filter ./server dev",
+        "dev:client": "pnpm --filter ./client dev"
     },
     "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "eslint": "^9.25.0",
+        "eslint-plugin-react-hooks": "^5.2.0",
+        "eslint-plugin-react-refresh": "^0.4.26",
+        "globals": "^16.5.0",
         "husky": "^9.1.7",
-        "lint-staged": "^16.3.0"
-    },
-    "lint-staged": {
-        "client/**/*.{js,jsx,ts,tsx}": "pnpm --filter client lint",
-        "server/**/*.{js,jsx,ts,tsx}": "pnpm --filter server lint",
-        "server/**/*.{js,jsx,ts,tsx,json,md}": "pnpm --filter server format"
+        "lint-staged": "^16.3.0",
+        "prettier": "^3.8.1",
+        "typescript-eslint": "^8.56.1"
     }
 }
